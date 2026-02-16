@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Detayları - Fragsöz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">Fragsöz</span>
+                </div>
+                <div class="nav-buttons" id="navButtons">
+                    <button onclick="window.location.href='index.html'" class="btn-secondary">← Ana Sayfa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="detail-container" id="detailContainer">
+            <div class="loading">Yükleniyor...</div>
+        </div>
+    </div>
+
+    <script src="detail.js"></script>
+</body>
+</html>

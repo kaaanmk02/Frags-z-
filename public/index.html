@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragsöz - Ana Sayfa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">Fragsöz</span>
+                </div>
+                <div class="nav-buttons" id="navButtons">
+                    <button onclick="showLoginModal()" class="btn-secondary">Giriş Yap</button>
+                    <button onclick="showRegisterModal()" class="btn-primary">Kayıt Ol</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="container">
+            <h1 class="hero-title">Kitapları Keşfet</h1>
+            <p class="hero-subtitle">En sevdiğin kitapların fragmanlarını izle ve yeni dünyalara açıl</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Kitap veya yazar ara..." onkeyup="searchBooks()">
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab active" onclick="filterBooks('Tümü')">Tümü</button>
+            <button class="tab" onclick="filterBooks('Klasik')">Klasik</button>
+            <button class="tab" onclick="filterBooks('Distopya')">Distopya</button>
+            <button class="tab" onclick="filterBooks('Roman')">Roman</button>
+            <button class="tab" onclick="filterBooks('Bilim Kurgu')">Bilim Kurgu</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid"></div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Giriş Yap</h2>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Kullanıcı Adı</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Şifre</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Giriş Yap</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Kayıt Ol</h2>
+            <form onsubmit="register(event)">
+                <div class="form-group">
+                    <label>Kullanıcı Adı</label>
+                    <input type="text" id="registerUsername" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+">
+                    <small>3-20 karakter, sadece harf, rakam ve alt çizgi</small>
+                </div>
+                <div class="form-group">
+                    <label>Şifre</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                    <small>En az 6 karakter</small>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Kayıt Ol</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
